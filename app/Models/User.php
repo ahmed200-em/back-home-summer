@@ -22,6 +22,12 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'country',
+        'photo',
+        'proof_document',
+        'role',
+        'is_approved',
     ];
 
     /**
@@ -44,6 +50,43 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_approved' => 'boolean',
         ];
+    }
+
+    /** Get the neighborhood that owns the user (for owners). */
+    public function neighborhood(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Neighborhood::class);
+    }
+
+    /** Get the flats owned by the user. */
+    public function flats(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Flat::class);
+    }
+
+    /** Get the bookings made by the user. */
+    public function bookings(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    /** Get the payments made by the user. */
+    public function payments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /** Get the reviews written by the user. */
+    public function reviews(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    /** Get the favorites (flavorited) flats by the user. */
+    public function favorites(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Flat::class, 'favorites');
     }
 }
