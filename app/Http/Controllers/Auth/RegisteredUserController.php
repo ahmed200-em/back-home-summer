@@ -34,18 +34,41 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'role' => ['nullable', 'in:client,owner'],
         ]);
+
+        // Public registration must never be able to grant administrator access.
+        $role = $request->input('role', 'client');
+        $isApproved = $role === 'client'; // Only clients are auto-approved
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'phone' => $request->phone,
+            'country' => $request->country,
+            'role' => $role,
+            'is_approved' => $isApproved,
+            'proof_document' => null,
         ]);
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        // Redirect based on role and approval status
+        if ($role === 'owner' && !$isApproved) {
+            return redirect('/pending');
+        }
+
+        if ($role === 'admin') {
+            return redirect('/admin/dashboard');
+        }
+
+        if ($role === 'owner') {
+            return redirect('/owner/dashboard');
+        }
+
+        return redirect('/');
     }
 }

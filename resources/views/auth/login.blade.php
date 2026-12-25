@@ -43,5 +43,9 @@
                 {{ __('Log in') }}
             </x-primary-button>
         </div>
+
+        <p class="mt-6 border-t border-gray-100 pt-4 text-center text-sm text-gray-600">
+            New to Back Home? <a class="font-semibold text-gray-900 underline underline-offset-4" href="{{ route('register') }}">Create an account</a>
+        </p>
     </form>
 </x-guest-layout>
