@@ -32,7 +32,7 @@
                 <a class="text-link" href="#stays">Explore available stays <span aria-hidden="true">↘</span></a>
             </div>
             <div class="hero-art" aria-label="Illustration of a summer home overlooking the coast" role="img">
-                <div class="hero-art-sun"></div><div class="hero-art-note"><span>Make room<br>for summer.</span><span class="note-spark" aria-hidden="true">✳</span></div>
+                <div class="hero-art-sun hero-float"></div><div class="hero-art-note"><span>Make room<br>for summer.</span><span class="note-spark" aria-hidden="true">✳</span></div>
                 <div class="hero-horizon"></div><div class="hero-home"><div class="hero-roof"></div><div class="hero-house"><span></span><i></i></div><div class="hero-stairs"></div></div>
                 <div class="hero-wave wave-one"></div><div class="hero-wave wave-two"></div><div class="hero-wave wave-three"></div>
                 <div class="hero-art-caption">A slower kind of getaway <span>✳</span></div>
