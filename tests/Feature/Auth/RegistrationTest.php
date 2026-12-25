@@ -26,6 +26,21 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('home', absolute: false));
+    }
+
+    public function test_host_registration_goes_to_pending_approval(): void
+    {
+        $response = $this->post('/register', [
+            'name' => 'Host User',
+            'email' => 'host@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+            'role' => 'owner',
+        ]);
+
+        $this->assertAuthenticated();
+        $this->assertFalse(auth()->user()->is_approved);
+        $response->assertRedirect('/pending');
     }
 }
